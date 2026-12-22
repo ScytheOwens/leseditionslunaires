@@ -1,20 +1,19 @@
 ##################
 # STAGE 0 : BASE #
 ##################
-FROM php:8.2-fpm AS base
+FROM php:8.5-fpm AS base
 
 ## Install dependencies
-RUN apt update \
-	&& apt install -y git rsync zip libpq-dev libicu-dev \
+RUN apt-get --allow-releaseinfo-change update \
+	&& apt-get install -y git rsync zip libpq-dev libicu-dev libgmp-dev \
 	# Install pdo & pgsql
-    && docker-php-ext-install pdo pgsql pdo_pgsql \
+	&& docker-php-ext-install pdo_pgsql \
 	# Install intl
 	&& docker-php-ext-configure intl \
-	&& docker-php-ext-install intl \
-	# Install opcache
-	&& docker-php-ext-install opcache
+	&& docker-php-ext-install intl
 
 ## Add the entrypoint script
+ADD .docker/conf/php/php.ini /usr/local/etc/php/php.ini
 ADD .docker/entrypoint.sh /entrypoint.sh
 
 WORKDIR /var/www/les_editions_lunaires
@@ -52,9 +51,9 @@ CMD ["php-fpm", "-F"]
 
 FROM build as dev
 
-RUN apt update --allow-releaseinfo-change
-RUN apt install -y --no-install-recommends gcc libc6-dev
-RUN pecl install xdebug-beta && docker-php-ext-enable xdebug
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+    apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && pie install xdebug/xdebug && docker-php-ext-enable xdebug
 
 # installing project
 ENV APP_ENV=dev
