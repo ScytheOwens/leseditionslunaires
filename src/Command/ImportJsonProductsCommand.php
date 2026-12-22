@@ -25,7 +25,7 @@ class ImportJsonProductsCommand
         private FilesystemOperator $coversStorage,
         private LoggerInterface $logger,
         private string $coverBucket,
-        private string $minioHost
+        private string $objectStoreHost
     ) {
     }
 
@@ -151,11 +151,11 @@ class ImportJsonProductsCommand
 
             $this->coversStorage->write($filename, $content);
 
-            $minioUrl = sprintf('https://s3.%s/%s/%s', $this->minioHost, $this->coverBucket, $filename);
+            $objectStoreUrl = sprintf('https://s3.%s/%s/%s', $this->objectStoreHost, $this->coverBucket, $filename);
         } catch (\Extension $e) {
             $this->logger->error($e->getMessage());
         }
 
-        return $minioUrl;
+        return $objectStoreUrl;
     }
 }

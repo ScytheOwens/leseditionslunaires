@@ -23,8 +23,8 @@ services:
     # Command
     App\Command\ImportJsonProductsCommand:
         arguments:
-            $coverBucket: '%env(string:MINIO_BUCKET_COVERS)%'
-            $minioHost: '%env(string:MINIO_HOST)%'
+            $coverBucket: '%env(string:OBJECT_STORE_BUCKET_COVERS)%'
+            $objectStoreHost: '%env(string:OBJECT_STORE_HOST)%'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
