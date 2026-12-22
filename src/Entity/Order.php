@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Address;
 use App\Entity\Cart;
 use App\Entity\Trait\CoreTrait;
 use App\Repository\OrderRepository;
@@ -20,6 +21,14 @@ class Order
     #[ORM\OneToOne(inversedBy: 'cart', targetEntity: Cart::class)]
     #[ORM\JoinColumn(nullable: false)]
     private ?Cart $cart;
+
+    #[ORM\OneToOne(inversedBy: 'billingAddress', targetEntity: Address::class)]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Address $billingAddress;
+
+    #[ORM\OneToOne(inversedBy: 'shippingAddress', targetEntity: Address::class)]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Address $shippingAddress;
 
     public function __construct()
     {
@@ -46,6 +55,30 @@ class Order
     public function setCart(?Cart $cart): self
     {
         $this->cart = $cart;
+
+        return $this;
+    }
+
+    public function getBillingAddress(): ?Address
+    {
+        return $this->billingAddress;
+    }
+
+    public function setBillingAddress(Address $billingAddress): self
+    {
+        $this->billingAddress = $billingAddress;
+
+        return $this;
+    }
+
+    public function getShippingAddress(): ?Address
+    {
+        return $this->shippingAddress;
+    }
+
+    public function setShippingAddress(?Address $shippingAddress): self
+    {
+        $this->shippingAddress = $shippingAddress;
 
         return $this;
     }

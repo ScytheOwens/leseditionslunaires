@@ -16,8 +16,11 @@ class Cart
 {
     use CoreTrait;
 
+    #[ORM\Column(unique: true)]
+    private ?string $sessionToken = null;
+
     #[ORM\OneToOne(mappedBy: 'order', targetEntity: Order::class)]
-    private ?Order $order;
+    private ?Order $order = null;
 
     #[ORM\OneToMany(targetEntity: CartItem::class, mappedBy: 'cart', cascade: ['persist', 'remove'])]
     private Collection $cartItems;
@@ -27,6 +30,18 @@ class Cart
         $this->initializeCoreProperties();
 
         $this->cartItems = new ArrayCollection();
+    }
+
+    public function getSessionToken(): ?string
+    {
+        return $this->sessionToken;
+    }
+
+    public function setSessionToken(string $sessionToken): self
+    {
+        $this->sessionToken = $sessionToken;
+
+        return $sessionToken;
     }
 
     public function getOrder(): ?Order
@@ -76,6 +91,7 @@ class Cart
         return $this;
     }
 
+    // TODO: Set right computing
     public function getNetAmount(): int
     {
         return 0;
