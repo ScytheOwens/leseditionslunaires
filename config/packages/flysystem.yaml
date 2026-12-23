@@ -4,24 +4,24 @@ flysystem:
         covers.storage:
             adapter: 'aws'
             options:
-                client: 'minio.client'
-                bucket: '%env(MINIO_BUCKET_COVERS)%'
+                client: 'object_storage.client'
+                bucket: '%env(OBJECT_STORE_BUCKET_COVERS)%'
 
         ebooks.storage:
             adapter: 'aws'
             options:
-                client: 'minio.client'
-                bucket: '%env(MINIO_BUCKET_MANUSCRIPTS)%'
+                client: 'object_storage.client'
+                bucket: '%env(OBJECT_STORE_BUCKET_MANUSCRIPTS)%'
 
 services:
-    minio.client:
+    object_storage.client:
         class: 'Aws\S3\S3Client'
         arguments:
             -
-                endpoint: '%env(MINIO_ENDPOINT)%'
+                endpoint: '%env(OBJECT_STORE_ENDPOINT)%'
                 region: 'us-east-1'
                 version: 'latest'
                 use_path_style_endpoint: true
                 credentials:
-                    key: '%env(MINIO_ACCESS_KEY)%'
-                    secret: '%env(MINIO_SECRET_KEY)%'
+                    key: '%env(OBJECT_STORE_ACCESS_KEY)%'
+                    secret: '%env(OBJECT_STORE_SECRET_KEY)%'

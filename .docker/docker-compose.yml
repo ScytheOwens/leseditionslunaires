@@ -11,7 +11,7 @@ services:
       - composer:/var/www/.composer
     networks:
       - app
-      - minio
+      - silo
       - postgres
       - redis
 
@@ -120,8 +120,8 @@ services:
         aliases:
             - postgres.leseditionslunaires.docker
 
-  minio:
-      image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+  silo:
+      image: pgsty/silo:latest
       command: ["server", "--console-address", ":9001", "/data"]
       deploy:
         endpoint_mode: dnsrr
@@ -130,33 +130,33 @@ services:
           - "traefik.docker.network=traefik_reverse_proxy"
 
           # Web Interface
-          - "traefik.http.routers.leseditionslunaires-minio.entryPoints=web"
-          - "traefik.http.routers.leseditionslunaires-minio.rule=Host(`minio.leseditionslunaires.docker`)"
-          - "traefik.http.routers.leseditionslunaires-minio.service=leseditionslunaires-minio-svc"
+          - "traefik.http.routers.leseditionslunaires-silo.entryPoints=web"
+          - "traefik.http.routers.leseditionslunaires-silo.rule=Host(`silo.leseditionslunaires.docker`)"
+          - "traefik.http.routers.leseditionslunaires-silo.service=leseditionslunaires-silo-svc"
 
-          - "traefik.http.routers.leseditionslunaires-minio-https.entryPoints=websecure"
-          - "traefik.http.routers.leseditionslunaires-minio-https.rule=Host(`minio.leseditionslunaires.docker`)"
-          - "traefik.http.routers.leseditionslunaires-minio-https.tls=true"
-          - "traefik.http.routers.leseditionslunaires-minio-https.service=leseditionslunaires-minio-svc"
-          - "traefik.http.services.leseditionslunaires-minio-svc.loadbalancer.server.port=9001"
+          - "traefik.http.routers.leseditionslunaires-silo-https.entryPoints=websecure"
+          - "traefik.http.routers.leseditionslunaires-silo-https.rule=Host(`silo.leseditionslunaires.docker`)"
+          - "traefik.http.routers.leseditionslunaires-silo-https.tls=true"
+          - "traefik.http.routers.leseditionslunaires-silo-https.service=leseditionslunaires-silo-svc"
+          - "traefik.http.services.leseditionslunaires-silo-svc.loadbalancer.server.port=9001"
 
           # API (S3)
-          - "traefik.http.routers.leseditionslunaires-minio-api.entryPoints=websecure"
-          - "traefik.http.routers.leseditionslunaires-minio-api.rule=Host(`s3.minio.leseditionslunaires.docker`)"
-          - "traefik.http.routers.leseditionslunaires-minio-api.tls=true"
-          - "traefik.http.routers.leseditionslunaires-minio-api.service=leseditionslunaires-minio-api-svc"
-          - "traefik.http.services.leseditionslunaires-minio-api-svc.loadbalancer.server.port=9000"
+          - "traefik.http.routers.leseditionslunaires-silo-api.entryPoints=websecure"
+          - "traefik.http.routers.leseditionslunaires-silo-api.rule=Host(`s3.silo.leseditionslunaires.docker`)"
+          - "traefik.http.routers.leseditionslunaires-silo-api.tls=true"
+          - "traefik.http.routers.leseditionslunaires-silo-api.service=leseditionslunaires-silo-api-svc"
+          - "traefik.http.services.leseditionslunaires-silo-api-svc.loadbalancer.server.port=9000"
       volumes:
         - /etc/localtime:/etc/localtime:ro
-        - minio_data:/data
+        - object_storage_data:/data
       environment:
         - MINIO_ROOT_USER=root
         - MINIO_ROOT_PASSWORD=toortoor
-        - MINIO_BROWSER_REDIRECT_URL=https://minio.leseditionslunaires.docker
+        - SILO_BROWSER_REDIRECT_URL=https://silo.leseditionslunaires.docker
       networks:
-        minio:
+        silo:
           aliases:
-            - minio.leseditionslunaires.docker
+            - silo.leseditionslunaires.docker
         traefik_reverse_proxy: ~
 
 configs:
@@ -170,13 +170,13 @@ configs:
 volumes:
   composer:
   data:
-  minio_data:
+  object_storage_data:
   redis_data:
 
 networks:
   app:
   redis:
-  minio:
+  silo:
     driver: overlay
     attachable: true
   postgres:
