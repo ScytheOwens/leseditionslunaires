@@ -1,0 +1,68 @@
+.widget-listing {
+    .widget-listing-title {
+        color: $color-text-accent;
+        font-family: $font-primary;
+    }
+
+    .widget-listing-empty {
+        background-color: rgba($color-moon, 0.8);
+        border: 2px solid $color-night;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 12px 0 #00000066;
+        color: $color-night;
+        padding: 0.5rem;
+
+        i {
+            margin-right: 0.5rem;
+        }
+    }
+
+    .widget-listing-content {
+        display: grid;
+        gap: 1rem;
+
+        .widget-listing-content-item {
+            background-color: $color-background-surface;
+            border: 2px solid $color-border-subtle;
+            border-radius: 0.5rem;
+            display: flex;
+            gap: 1rem;
+            padding: 0.5rem;
+
+            .widget-listing-content-item-medium {
+                height: 8rem;
+            }
+
+            .widget-listing-content-item-content {
+                position: relative;
+                width: 100%;
+
+                .widget-listing-content-item-content-title {
+                    font-family: $font-primary;
+                }
+
+                .widget-listing-content-item-content-quantity {
+                    color: $color-text-subtle-alternative;
+                    display: flex;
+                    gap: 0.5rem;
+                    margin-top: 0.5rem;
+                }
+
+                .widget-listing-content-item-content-price {
+                    bottom: 0;
+                    font-size: $font-size-l;
+                    font-weight: $font-weight-semibold;
+                    position: absolute;
+                    right: 0;
+                }
+
+                .widget-listing-content-item-content-delete {
+                    font-size: $font-size-l;
+                    position: absolute;
+                    right: 0.5rem;
+                    top: 0;
+                }
+            }
+        }
+    }
+}

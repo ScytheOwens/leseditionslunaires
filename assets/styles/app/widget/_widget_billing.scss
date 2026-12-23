@@ -1,0 +1,27 @@
+.widget-billing {
+    color: $color-text-subtle;
+
+    .widget-billing-lines {
+        .widget-billing-lines-item {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+
+    .widget-billing-total {
+        border-top: 1px solid $color-border-subtle;
+        display: flex;
+        font-size: $font-size-l;
+        font-weight: $font-weight-semibold;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+
+        .widget-billing-total-amount {
+            color: $color-text-accent;
+        }
+    }
+
+    .widget-billing-actions {
+        margin-top: 0.5rem;
+    }
+}

@@ -23,7 +23,7 @@ class CategoryRepository extends ServiceEntityRepository
 
     public function findBySlugs(array $slugs): array
     {
-        $qb = $this->getRepository()->getQueryBuilder();
+        $qb = $this->getQueryBuilder();
 
         $qb->andWhere($qb->expr()->in(sprintf('%s.slug', self::DEFAULT_ALIAS), $slugs));
 

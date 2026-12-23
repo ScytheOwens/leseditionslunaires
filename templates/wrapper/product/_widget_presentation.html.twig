@@ -11,7 +11,7 @@
 {% for variant in product.productVariants %}
     {% set options = options|merge([{
         'name': variant.name,
-        'link': '/',
+        'link': url('app_cart_product_update', {'reference': variant.reference, 'quantity': 1}),
         'price': (variant.computePrice * 0.01)|format_currency('EUR', {}, 'fr')
     }]) %}
 {% endfor %}

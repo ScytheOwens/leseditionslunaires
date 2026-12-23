@@ -1,0 +1,13 @@
+.page-cart-bill {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+
+    .widget-listing {
+        width: 75%;
+    }
+
+    .widget-billing {
+        width: 25%;
+    }
+}
