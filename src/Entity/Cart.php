@@ -93,28 +93,34 @@ class Cart
 
     public function getNetAmount(): int
     {
-        if (empty($this->rawPrice)) {
-            return 0;
+        $netAmount = 0;
+
+        foreach ($this->cartItems as $item) {
+            $netAmount = $netAmount + $item->getNetAmount();
         }
 
-        if (empty($this->taxRate)) {
-            return $this->rawPrice;
-        }
-
-        return $this->rawPrice * (1 + $this->taxRate/100) * $this->quantity;
+        return $netAmount;
     }
 
     public function getRawAmount(): int
     {
-        if (empty($this->rawPrice)) {
-            return 0;
+        $rawAmount = 0;
+
+        foreach ($this->cartItems as $item) {
+            $rawAmount = $rawAmount + $item->getRawAmount();
         }
 
-        return $this->rawPrice * $this->quantity;
+        return $rawAmount;
     }
 
     public function getTaxAmount(): int
     {
-        return $this->getNetAmount - $this->getRawAmount();
+        $taxAmount = 0;
+
+        foreach ($this->cartItems as $item) {
+            $taxAmount = $taxAmount + $item->getTaxAmount();
+        }
+
+        return $taxAmount;
     }
 }

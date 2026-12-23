@@ -13,9 +13,16 @@
         'page_title': 'Mon panier',
     } %}
 
-    {% include 'wrapper/cart_item/_widget_listing.html.twig' with {
-        'title': 'Contenu',
-        'elements': cart_items,
-        'media_by_reference': media_by_reference
-    } %}
+    <div class="page-cart-bill">
+        {% include 'wrapper/cart_item/_widget_listing.html.twig' with {
+            'title': 'Contenu',
+            'elements': cart.cartItems,
+            'media_by_reference': media_by_reference
+        } %}
+
+        {% include "widget/_widget_billing.html.twig" with {
+            'subtotal': cart.netAmount,
+            'delivery_fees': delivery_fees
+        } %}
+    </div>
 {% endblock %}

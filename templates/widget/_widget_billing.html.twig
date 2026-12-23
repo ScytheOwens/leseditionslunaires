@@ -1,0 +1,21 @@
+<section class="widget-billing">
+    <ul class="widget-billing-lines">
+        <li class="widget-billing-lines-item">
+            <span class="widget-billing-line-label">Sous-total : </span>
+            <span class="widget-billing-line-amount">{{ (subtotal * 0.01)|format_currency('EUR', {}, 'fr') }}</span>
+        </li>
+        <li class="widget-billing-lines-item">
+            <span class="widget-billing-line-label">Livraison : </span>
+            <span class="widget-billing-line-amount">{{ (delivery_fees * 0.01)|format_currency('EUR', {}, 'fr') }}</span>
+        </li>
+    </ul>
+    <p class="widget-billing-total">
+        <span class="widget-billing-total-label">Total : </span>
+        <span class="widget-billing-total-amount">{{ ((subtotal + delivery_fees) * 0.01)|format_currency('EUR', {}, 'fr') }}</span>
+    </p>
+    <ul class="widget-billing-actions">
+        <li class="widget-billing-actions-item">
+            <a href='/' class="button button-highlight widget-billing-actions-button">Valider ma commande</a>
+        </li>
+    </ul>
+</section>

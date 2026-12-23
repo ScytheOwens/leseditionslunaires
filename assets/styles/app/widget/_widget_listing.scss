@@ -1,6 +1,7 @@
 .widget-listing {
     .widget-listing-title {
         color: $color-text-accent;
+        font-family: $font-primary;
     }
 
     .widget-listing-content {
@@ -16,7 +17,6 @@
             padding: 0.5rem;
 
             .widget-listing-content-item-medium {
-                font-family: $font-primary;
                 height: 8rem;
             }
 

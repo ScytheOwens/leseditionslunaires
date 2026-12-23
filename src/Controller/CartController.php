@@ -15,6 +15,8 @@ use Symfony\Component\Routing\Annotation\Route;
 class CartController extends AbstractController
 {
     private const SESSION_CART_KEY = 'cart_id';
+    private const MAX_DELIVERY_FEES = '300';
+    private const PAPERBACK_NAME = 'Broché';
 
     public function __construct(private EntityManagerInterface $em)
     {
@@ -33,7 +35,12 @@ class CartController extends AbstractController
         $productVariants = $this->em->getRepository(ProductVariant::class)->findBy(['reference' => $productReferences], ['name' => 'ASC']);
 
         $mediaByReference = [];
+        $isNumericOrder = true;
         foreach ($productVariants as $variant) {
+            if (self::PAPERBACK_NAME === $variant->getName()) {
+                $isNumericOrder = false;
+            }
+
             if (!empty($variant->getMedia())) {
                 $mediaByReference[$variant->getReference()] = $variant->getMedia();
 
@@ -44,7 +51,8 @@ class CartController extends AbstractController
         }
 
         return $this->render('cart/show.html.twig', [
-            'cart_items' => $cart->getCartItems(),
+            'cart' => $cart,
+            'delivery_fees' => $isNumericOrder ? 0 : self::MAX_DELIVERY_FEES,
             'media_by_reference' => $mediaByReference,
         ]);
     }
