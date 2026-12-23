@@ -1,0 +1,45 @@
+.widget-listing {
+    .widget-listing-title {
+        color: $color-text-accent;
+    }
+
+    .widget-listing-content {
+        display: grid;
+        gap: 1rem;
+
+        .widget-listing-content-item {
+            background-color: $color-background-surface;
+            border: 2px solid $color-border-subtle;
+            border-radius: 0.5rem;
+            display: flex;
+            gap: 1rem;
+            padding: 0.5rem;
+
+            .widget-listing-content-item-medium {
+                font-family: $font-primary;
+                height: 8rem;
+            }
+
+            .widget-listing-content-item-content {
+                position: relative;
+                width: 100%;
+
+                .widget-listing-content-item-content-title {
+                    font-family: $font-primary;
+                }
+
+                .widget-listing-content-item-content-quantity {
+                    color: $color-text-subtle-alternative;
+                }
+
+                .widget-listing-content-item-content-price {
+                    bottom: 0;
+                    font-size: $font-size-l;
+                    font-weight: $font-weight-semibold;
+                    position: absolute;
+                    right: 0;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{% embed "widget/_widget_listing.html.twig" with {
+    'title': title|default('Liste des produits')
+} %}
+    {% block content %}
+        {% for element in elements %}
+            <li class="widget-listing-content-item">
+                <img src="{{ guess_medium(media_by_reference.(element.reference), 'cover').url }}" alt="Couverture de {{ element.name }}" class="widget-listing-content-item-medium"/>
+                <div class="widget-listing-content-item-content">
+                    <h3 class="widget-listing-content-item-content-title">{{ element.name }}</h3>
+                    <p class="widget-listing-content-item-content-quantity">Quantité : {{ element.quantity }}</p>
+                    <p class="widget-listing-content-item-content-price">{{ (element.netAmount * 0.01)|format_currency('EUR', {}, 'fr') }}</p>
+                </div>
+            </li>
+        {% endfor %}
+    {% endblock %}
+{% endembed %}

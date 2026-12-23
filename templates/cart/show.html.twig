@@ -1,0 +1,21 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Mon panier{% endblock %}
+
+{% block meta %}
+    <meta name='title' content='Mon panier'>
+    <meta name='description' content='Liste des produits rattachés au panier.'>
+    <meta name="robots" content="noindex, follow">
+{% endblock %}
+
+{% block main %}
+    {% include 'widget/_widget_header.html.twig' with {
+        'page_title': 'Mon panier',
+    } %}
+
+    {% include 'wrapper/cart_item/_widget_listing.html.twig' with {
+        'title': 'Contenu',
+        'elements': cart_items,
+        'media_by_reference': media_by_reference
+    } %}
+{% endblock %}

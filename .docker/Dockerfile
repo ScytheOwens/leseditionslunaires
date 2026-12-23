@@ -4,13 +4,17 @@
 FROM php:8.5-fpm AS base
 
 ## Install dependencies
-RUN apt-get --allow-releaseinfo-change update \
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+	apt-get --allow-releaseinfo-change update \
 	&& apt-get install -y git rsync zip libpq-dev libicu-dev libgmp-dev \
 	# Install pdo & pgsql
 	&& docker-php-ext-install pdo_pgsql \
 	# Install intl
 	&& docker-php-ext-configure intl \
-	&& docker-php-ext-install intl
+	&& docker-php-ext-install intl \
+	# Install redis
+	&& pie install phpredis/phpredis \
+	&& docker-php-ext-enable redis
 
 ## Add the entrypoint script
 ADD .docker/conf/php/php.ini /usr/local/etc/php/php.ini

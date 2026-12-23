@@ -19,7 +19,7 @@ class Cart
     #[ORM\Column(unique: true)]
     private ?string $sessionToken = null;
 
-    #[ORM\OneToOne(mappedBy: 'order', targetEntity: Order::class)]
+    #[ORM\OneToOne(mappedBy: 'cart', targetEntity: Order::class)]
     private ?Order $order = null;
 
     #[ORM\OneToMany(targetEntity: CartItem::class, mappedBy: 'cart', cascade: ['persist', 'remove'])]
@@ -41,7 +41,7 @@ class Cart
     {
         $this->sessionToken = $sessionToken;
 
-        return $sessionToken;
+        return $this;
     }
 
     public function getOrder(): ?Order
@@ -91,19 +91,30 @@ class Cart
         return $this;
     }
 
-    // TODO: Set right computing
     public function getNetAmount(): int
     {
-        return 0;
+        if (empty($this->rawPrice)) {
+            return 0;
+        }
+
+        if (empty($this->taxRate)) {
+            return $this->rawPrice;
+        }
+
+        return $this->rawPrice * (1 + $this->taxRate/100) * $this->quantity;
     }
 
     public function getRawAmount(): int
     {
-        return 0;
+        if (empty($this->rawPrice)) {
+            return 0;
+        }
+
+        return $this->rawPrice * $this->quantity;
     }
 
     public function getTaxAmount(): int
     {
-        return 0;
+        return $this->getNetAmount - $this->getRawAmount();
     }
 }
