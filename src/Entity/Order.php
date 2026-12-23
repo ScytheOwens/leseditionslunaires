@@ -9,6 +9,7 @@ use App\Repository\OrderRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: OrderRepository::class)]
+#[ORM\Table(name: 'purchase_order')]
 #[ORM\HasLifecycleCallbacks]
 class Order
 {
@@ -16,19 +17,19 @@ class Order
 
     #[ORM\Column(unique: true)]
     #[Assert\NotBlank]
-    private ?string $reference;
+    private ?string $reference = null;
 
-    #[ORM\OneToOne(inversedBy: 'cart', targetEntity: Cart::class)]
+    #[ORM\OneToOne(inversedBy: 'order', targetEntity: Cart::class)]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Cart $cart;
+    private ?Cart $cart = null;
 
-    #[ORM\OneToOne(inversedBy: 'billingAddress', targetEntity: Address::class)]
+    #[ORM\OneToOne(inversedBy: 'billedOrder', targetEntity: Address::class, cascade: ['persist'])]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Address $billingAddress;
+    private ?Address $billingAddress = null;
 
-    #[ORM\OneToOne(inversedBy: 'shippingAddress', targetEntity: Address::class)]
+    #[ORM\OneToOne(inversedBy: 'shippedOrder', targetEntity: Address::class, cascade: ['persist'])]
     #[ORM\JoinColumn(nullable: true)]
-    private ?Address $shippingAddress;
+    private ?Address $shippingAddress = null;
 
     public function __construct()
     {
@@ -81,20 +82,5 @@ class Order
         $this->shippingAddress = $shippingAddress;
 
         return $this;
-    }
-
-    public function getNetAmount(): int
-    {
-        return 0;
-    }
-
-    public function getRawAmount(): int
-    {
-        return 0;
-    }
-
-    public function getTaxAmount(): int
-    {
-        return 0;
     }
 }

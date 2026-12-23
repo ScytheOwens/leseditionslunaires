@@ -49,10 +49,10 @@ class Address
     #[Assert\NotBlank]
     private ?string $country = null;
 
-    #[ORM\OneToOne(mappedBy: 'billedOrder', targetEntity: Order::class)]
+    #[ORM\OneToOne(mappedBy: 'billingAddress', targetEntity: Order::class)]
     private ?Order $billedOrder = null;
 
-    #[ORM\OneToOne(mappedBy: 'shippedOrder', targetEntity: Order::class)]
+    #[ORM\OneToOne(mappedBy: 'shippingAddress', targetEntity: Order::class)]
     private ?Order $shippedOrder = null;
 
     public function __construct()
