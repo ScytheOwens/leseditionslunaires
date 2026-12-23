@@ -22,7 +22,7 @@ class Cart
     #[ORM\OneToOne(mappedBy: 'cart', targetEntity: Order::class)]
     private ?Order $order = null;
 
-    #[ORM\OneToMany(targetEntity: CartItem::class, mappedBy: 'cart', cascade: ['persist', 'remove'])]
+    #[ORM\OneToMany(targetEntity: CartItem::class, mappedBy: 'cart', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $cartItems;
 
     public function __construct()

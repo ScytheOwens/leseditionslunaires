@@ -1,5 +1,9 @@
 <section class="widget-listing">
     <h2 class="widget-listing-title">{{ title }}</h2>
+    {% if is_empty_list %}
+        <div class="widget-listing-empty"><i class="fa-solid fa-circle-info"></i>Aucun élément à afficher</div>
+    {% endif %}
+
     <ul class="widget-listing-content">
         {% block content %}{% endblock %}
     </ul>
